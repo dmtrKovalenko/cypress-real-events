@@ -129,6 +129,32 @@ describe("cy.realHover", () => {
           expect($elBottom).to.be.closeTo(Math.floor(screenBottom), 2);
         });
     });
+
+    it("scrolls using the per-axis object form", () => {
+      cy.get("#action-canvas")
+        .realHover({ scrollBehavior: { block: "end" } })
+        .then(($canvas: JQuery) => {
+          const { $elBottom } = getElementEdges($canvas);
+          const { screenBottom } = getScreenEdges();
+
+          expect($elBottom).to.be.closeTo(Math.floor(screenBottom), 2);
+        });
+    });
+
+    it(
+      "scrolls using the per-axis object form from the config",
+      { scrollBehavior: { block: "end" } },
+      () => {
+        cy.get("#action-canvas")
+          .realHover()
+          .then(($canvas: JQuery) => {
+            const { $elBottom } = getElementEdges($canvas);
+            const { screenBottom } = getScreenEdges();
+
+            expect($elBottom).to.be.closeTo(Math.floor(screenBottom), 2);
+          });
+      },
+    );
   });
 });
 

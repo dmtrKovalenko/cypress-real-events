@@ -222,6 +222,32 @@ describe("cy.realClick", () => {
           expect($elBottom).to.be.closeTo(Math.floor(screenBottom), 2);
         });
     });
+
+    it("scrolls using the per-axis object form", () => {
+      cy.get("#action-canvas")
+        .realClick({ scrollBehavior: { block: "end" } })
+        .then(($canvas: JQuery) => {
+          const { bottom: $elBottom } = getElementEdges($canvas);
+          const { bottom: screenBottom } = getScreenEdges();
+
+          expect($elBottom).to.be.closeTo(Math.floor(screenBottom), 2);
+        });
+    });
+
+    it(
+      "scrolls using the per-axis object form from the config",
+      { scrollBehavior: { block: "end" } },
+      () => {
+        cy.get("#action-canvas")
+          .realClick()
+          .then(($canvas: JQuery) => {
+            const { bottom: $elBottom } = getElementEdges($canvas);
+            const { bottom: screenBottom } = getScreenEdges();
+
+            expect($elBottom).to.be.closeTo(Math.floor(screenBottom), 2);
+          });
+      },
+    );
   });
 });
 

@@ -11,7 +11,14 @@ export type Position =
   | { x: number; y: number };
 
 type ScrollBehaviorPosition = "center" | "top" | "bottom" | "nearest";
-export type ScrollBehaviorOptions = ScrollBehaviorPosition | false;
+type ScrollBehaviorAxes = {
+  block?: ScrollLogicalPosition;
+  inline?: ScrollLogicalPosition;
+};
+export type ScrollBehaviorOptions =
+  | ScrollBehaviorPosition
+  | ScrollBehaviorAxes
+  | false;
 
 function getPositionedCoordinates(
   x0: number,
@@ -55,8 +62,16 @@ function getPositionedCoordinates(
  */
 function scrollIntoView(
   htmlElement: HTMLElement,
-  scrollBehavior: ScrollBehaviorPosition = "center",
+  scrollBehavior: ScrollBehaviorPosition | ScrollBehaviorAxes = "center",
 ) {
+  if (typeof scrollBehavior === "object") {
+    // Same as Cypress: the axes go to the browser as they are,
+    // so an axis that is left out gets the browser default.
+    const { block, inline } = scrollBehavior;
+    htmlElement.scrollIntoView({ block, inline });
+    return;
+  }
+
   let block: ScrollLogicalPosition;
 
   if (scrollBehavior === "top") {
@@ -167,7 +182,7 @@ export function getCypressElementCoordinates(
   const effectiveScrollBehavior = (scrollBehavior ??
     Cypress.config("scrollBehavior") ??
     "center") as ScrollBehaviorOptions;
-  if (effectiveScrollBehavior && typeof effectiveScrollBehavior !== "object") {
+  if (effectiveScrollBehavior) {
     scrollIntoView(htmlElement, effectiveScrollBehavior);
   }
 
