@@ -121,7 +121,7 @@ Options:
 - `Optional` **x**: undefined \| number ([more about coordinates](#coordinates))
 - `Optional` **y**: undefined \| number ([more about coordinates](#coordinates))
 - `Optional` **position**: "topLeft" | "top" | "topRight" | "left" | "center" | "right" | "bottomLeft" | "bottom" | "bottomRight"
-- `Optional` **scrollBehavior**: "center" | "top" | "bottom" | "nearest" | false
+- `Optional` **scrollBehavior**: "center" | "top" | "bottom" | "nearest" | { block?, inline? } | false
 - `Optional` **clickCount**: number
 
 > Make sure that `x` and `y` have a bigger priority than `position`.
@@ -145,7 +145,7 @@ Options:
 
 - `Optional` **pointer**: \"mouse\" \| \"pen\"
 - `Optional` **position**: "topLeft" | "top" | "topRight" | "left" | "center" | "right" | "bottomLeft" | "bottom" | "bottomRight"
-- `Optional` **scrollBehavior**: "center" | "top" | "bottom" | "nearest" | false
+- `Optional` **scrollBehavior**: "center" | "top" | "bottom" | "nearest" | { block?, inline? } | false
 
 ## cy.realPress
 
@@ -285,7 +285,7 @@ Options:
 
 - `Optional` **pointer**: \"mouse\" \| \"pen\"
 - `Optional` **position**: "topLeft" | "top" | "topRight" | "left" | "center" | "right" | "bottomLeft" | "bottom" | "bottomRight"
-- `Optional` **scrollBehavior**: "center" | "top" | "bottom" | "nearest" | false
+- `Optional` **scrollBehavior**: "center" | "top" | "bottom" | "nearest" | { block?, inline? } | false
 - `Optional` **button**: "left" | "middle" | "right" | "back" | "forward" | "none"
 
 ## cy.realMouseUp
@@ -307,7 +307,7 @@ Options:
 
 - `Optional` **pointer**: \"mouse\" \| \"pen\"
 - `Optional` **position**: "topLeft" | "top" | "topRight" | "left" | "center" | "right" | "bottomLeft" | "bottom" | "bottomRight"
-- `Optional` **scrollBehavior**: "center" | "top" | "bottom" | "nearest" | false
+- `Optional` **scrollBehavior**: "center" | "top" | "bottom" | "nearest" | { block?, inline? } | false
 - `Optional` **button**: "left" | "middle" | "right" | "back" | "forward" | "none"
 
 ## cy.realMouseMove
@@ -328,7 +328,7 @@ cy.get("sector").realMouseMove(50, 50, { position: "center" }); // moves by 50px
 Options:
 
 - `Optional` **position**: "topLeft" | "top" | "topRight" | "left" | "center" | "right" | "bottomLeft" | "bottom" | "bottomRight"
-- `Optional` **scrollBehavior**: "center" | "top" | "bottom" | "nearest" | false
+- `Optional` **scrollBehavior**: "center" | "top" | "bottom" | "nearest" | { block?, inline? } | false
 
 ## cy.realMouseWheel
 
@@ -350,7 +350,7 @@ cy.get("div").realMouseWheel({ deltaY: 100, deltaX: 100 }); // Scroll right and 
 
 Options:
 
-- `Optional` **scrollBehavior**: "center" | "top" | "bottom" | "nearest" | false
+- `Optional` **scrollBehavior**: "center" | "top" | "bottom" | "nearest" | { block?, inline? } | false
 - `Optional` **deltaX**: X delta in CSS pixels for mouse wheel event (default: 0). Positive values emulate a scroll right and negative values emulate scroll left event.
 - `Optional` **deltaY**: Y delta in CSS pixels for mouse wheel event (default: 0). Positive values emulate a scroll down and negative values emulate a scroll up event.
 
